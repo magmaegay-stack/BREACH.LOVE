@@ -320,8 +320,24 @@ console.log('Results:', data.records);`;
           >
             Search
           </button>
+          <a
+            href="https://t.me/breachlovee"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            Telegram
+          </a>
+          <a
+            href="https://discord.gg/W79YxXuPV"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            Discord Server
+          </a>
           <span className="text-zinc-600">·</span>
-          <span>discord: fp.m</span>
+          <span>fp.m</span>
         </div>
       </div>
 
@@ -499,8 +515,14 @@ console.log('Results:', data.records);`;
         </div>
 
         {/* Footer */}
-        <div className="text-center pt-8 pb-4 text-xs text-zinc-600 border-t border-[#141414]">
-          breach.love · All telemetry provided for reconnaissance & verification purposes. Contact discord: fp.m
+        <div className="text-center pt-8 pb-4 text-xs text-zinc-600 border-t border-[#141414] space-x-2">
+          <span>breach.love</span>
+          <span>·</span>
+          <a href="https://t.me/breachlovee" target="_blank" rel="noreferrer" className="hover:text-zinc-400">t.me/breachlovee</a>
+          <span>·</span>
+          <a href="https://discord.gg/W79YxXuPV" target="_blank" rel="noreferrer" className="hover:text-zinc-400">discord.gg/W79YxXuPV</a>
+          <span>·</span>
+          <span>discord: fp.m</span>
         </div>
       </div>
     </div>

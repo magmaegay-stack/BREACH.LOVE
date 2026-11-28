@@ -85,13 +85,14 @@ export default function App() {
           >
             API
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveModal('telegram')}
+          <a
+            href="https://t.me/breachlovee"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-white transition-colors"
           >
             Telegram
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => setActiveModal('contact')}
@@ -254,15 +255,36 @@ export default function App() {
             </div>
 
             {activeModal === 'telegram' && (
-              <div className="space-y-2 text-zinc-400">
-                <p>Telegram Channel & Updates:</p>
-                <span className="text-white">@breachlove</span>
+              <div className="space-y-2 text-zinc-300 font-mono">
+                <p className="text-zinc-500">telegram channel:</p>
+                <a
+                  href="https://t.me/breachlovee"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-white hover:underline block select-all"
+                >
+                  t.me/breachlovee
+                </a>
               </div>
             )}
 
             {activeModal === 'contact' && (
-              <div className="space-y-2 text-zinc-300 font-mono">
-                <p className="text-white">discord : fp.m</p>
+              <div className="space-y-3 text-zinc-300 font-mono">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-zinc-500">discord:</span>
+                  <span className="text-white select-all">fp.m</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-zinc-500">server:</span>
+                  <a
+                    href="https://discord.gg/W79YxXuPV"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-white hover:underline select-all"
+                  >
+                    discord.gg/W79YxXuPV
+                  </a>
+                </div>
               </div>
             )}
           </div>
