@@ -72,8 +72,7 @@ export default function App() {
     <div className="min-h-screen bg-black text-zinc-100 font-mono flex flex-col items-center justify-start py-8 px-4 sm:px-8 select-none">
       {/* Brand Header & Top Pill Bar */}
       <div className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-5 mb-8 pb-5 border-b border-[#181818]">
-        <div className="flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
+        <div className="flex items-center gap-2">
           <span className="text-lg sm:text-xl font-black tracking-widest text-white uppercase">
             breach.love
           </span>
@@ -107,8 +106,8 @@ export default function App() {
       </div>
 
       <div className="w-full max-w-5xl flex flex-col items-center">
-        {/* ROW 1: THE 10 SEARCH BUTTONS IN A COMFORTABLE HORIZONTAL ROW */}
-        <div className="w-full flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
+        {/* ROW 1: THE 10 SEARCH BUTTONS SPREAD CLEANLY ACROSS FULL WIDTH */}
+        <div className="w-full grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-1.5 sm:gap-2 mb-6">
           {searchTypes.map((type) => {
             const isSelected = selectedType === type;
             return (
@@ -119,11 +118,12 @@ export default function App() {
                   setSelectedType(type);
                   setRecords(null);
                 }}
-                className={`py-3 px-5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
+                className={`py-3 px-1 sm:px-2 rounded-xl text-[11px] lg:text-xs font-semibold text-center whitespace-nowrap transition-all border ${
                   isSelected
                     ? 'bg-[#222222] text-white border-zinc-400 shadow-[0_0_12px_rgba(255,255,255,0.08)] scale-[1.02]'
                     : 'bg-[#0b0b0b] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
                 }`}
+                title={type}
               >
                 {type}
               </button>
