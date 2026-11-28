@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "dev": "concurrently \"node server.js\" \"vite --bypass-lock\"",
     "client": "vite --bypass-lock",
     "server": "node server.js",
