@@ -69,19 +69,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-mono flex flex-col items-center justify-start p-4 sm:p-8 select-none">
+    <div className="min-h-screen bg-black text-zinc-100 font-mono flex flex-col items-center justify-start py-8 px-4 sm:px-8 select-none">
       {/* Brand Header & Top Pill Bar */}
-      <div className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 pb-4 border-b border-[#141414]">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-bold tracking-widest text-white">breach.love</span>
+      <div className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-5 mb-8 pb-5 border-b border-[#181818]">
+        <div className="flex items-center gap-3">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
+          <span className="text-lg sm:text-xl font-black tracking-widest text-white uppercase">
+            breach.love
+          </span>
         </div>
 
         {/* TOP PILL BAR: [ API ] [ Telegram ] [ Contact ] */}
-        <div className="inline-flex items-center gap-6 px-5 py-1.5 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] text-xs text-zinc-300">
+        <div className="inline-flex items-center gap-8 px-6 py-2.5 rounded-full bg-[#0c0c0c] border border-[#202020] text-sm text-zinc-300 shadow-md">
           <button
             type="button"
             onClick={() => navigateTo('/api')}
-            className="hover:text-white transition-colors"
+            className="hover:text-white transition-colors font-medium tracking-wide"
           >
             API
           </button>
@@ -89,23 +92,23 @@ export default function App() {
             href="https://t.me/breachlovee"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white transition-colors"
+            className="hover:text-white transition-colors font-medium tracking-wide"
           >
             Telegram
           </a>
           <button
             type="button"
             onClick={() => setActiveModal('contact')}
-            className="hover:text-white transition-colors"
+            className="hover:text-white transition-colors font-medium tracking-wide"
           >
             Contact
           </button>
         </div>
       </div>
 
-      <div className="w-full max-w-4xl flex flex-col items-center">
-        {/* ROW 1: THE 10 SEARCH BUTTONS IN A LONG HORIZONTAL ROW */}
-        <div className="w-full flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 scrollbar-none">
+      <div className="w-full max-w-5xl flex flex-col items-center">
+        {/* ROW 1: THE 10 SEARCH BUTTONS IN A COMFORTABLE HORIZONTAL ROW */}
+        <div className="w-full flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-none">
           {searchTypes.map((type) => {
             const isSelected = selectedType === type;
             return (
@@ -116,10 +119,10 @@ export default function App() {
                   setSelectedType(type);
                   setRecords(null);
                 }}
-                className={`py-2 px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+                className={`py-3 px-5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
                   isSelected
-                    ? 'bg-[#1f1f1f] text-white border-zinc-400 shadow-sm'
-                    : 'bg-[#0a0a0a] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
+                    ? 'bg-[#222222] text-white border-zinc-400 shadow-[0_0_12px_rgba(255,255,255,0.08)] scale-[1.02]'
+                    : 'bg-[#0b0b0b] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
                 }`}
               >
                 {type}
@@ -128,25 +131,25 @@ export default function App() {
           })}
         </div>
 
-        {/* ROW 2: LONG HORIZONTAL SEARCH BAR */}
-        <form onSubmit={handleSearch} className="w-full space-y-2 mb-3">
-          <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full">
+        {/* ROW 2: LARGE, SUBSTANTIAL HORIZONTAL SEARCH BAR */}
+        <form onSubmit={handleSearch} className="w-full space-y-3 mb-4">
+          <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full">
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={`Search ${selectedType.toLowerCase()}...`}
-              className="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-[#1f1f1f] text-white text-xs sm:text-sm placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+              className="w-full px-5 py-4 rounded-2xl bg-[#0b0b0b] border border-[#222222] text-white text-sm sm:text-base placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-all shadow-inner"
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-3 rounded-xl bg-[#e6ebf0] hover:bg-white text-black font-bold text-xs sm:text-sm active:scale-98 transition-all shrink-0 flex items-center justify-center gap-2"
+              className="px-10 py-4 rounded-2xl bg-white hover:bg-zinc-200 text-black font-extrabold text-sm sm:text-base active:scale-98 transition-all shrink-0 flex items-center justify-center gap-2.5 shadow-lg"
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  <RefreshCw className="w-4 h-4 animate-spin" />
                   <span>Searching...</span>
                 </>
               ) : (
@@ -157,35 +160,35 @@ export default function App() {
         </form>
 
         {/* SEARCH OPTIONS */}
-        <div className="w-full flex items-center justify-between text-xs text-zinc-400 mb-8 px-1">
-          <span className="text-[11px] text-zinc-500">Search Options:</span>
-          <div className="flex items-center gap-6">
-            <label className="flex items-center gap-2 cursor-pointer">
+        <div className="w-full flex items-center justify-between text-xs sm:text-sm text-zinc-400 mb-10 px-2 font-mono">
+          <span className="text-zinc-500 font-medium">Search Options:</span>
+          <div className="flex items-center gap-8">
+            <label className="flex items-center gap-2.5 cursor-pointer hover:text-zinc-200 transition-colors">
               <input
                 type="checkbox"
                 checked={wildcard}
                 onChange={(e) => setWildcard(e.target.checked)}
-                className="w-3.5 h-3.5 rounded bg-zinc-900 border-zinc-700 text-white cursor-pointer"
+                className="w-4 h-4 rounded bg-zinc-900 border-zinc-700 text-white accent-white cursor-pointer"
               />
               <span>Wildcard</span>
             </label>
 
-            <label className="flex items-center gap-2 cursor-pointer">
+            <label className="flex items-center gap-2.5 cursor-pointer hover:text-zinc-200 transition-colors">
               <input
                 type="checkbox"
                 checked={caseSensitive}
                 onChange={(e) => setCaseSensitive(e.target.checked)}
-                className="w-3.5 h-3.5 rounded bg-zinc-900 border-zinc-700 text-white cursor-pointer"
+                className="w-4 h-4 rounded bg-zinc-900 border-zinc-700 text-white accent-white cursor-pointer"
               />
               <span>Case Sensitive</span>
             </label>
           </div>
         </div>
 
-        {/* RESULTS: REAL FINDINGS IN EXACT PHOTO FORMAT */}
+        {/* RESULTS: REAL FINDINGS IN COMFORTABLE, BOLD MONOSPACE CARDS */}
         {records && (
-          <div className="w-full space-y-3 animate-fadeIn">
-            <div className="text-xs text-zinc-500 pb-1 border-b border-[#141414] flex justify-between">
+          <div className="w-full space-y-4 animate-fadeIn">
+            <div className="text-xs sm:text-sm text-zinc-400 pb-2 border-b border-[#181818] flex justify-between font-bold tracking-wider">
               <span>FOUND {records.length} RESULTS FOR [{searchTerm}]</span>
               <span>FILTER: {selectedType.toUpperCase()}</span>
             </div>
@@ -194,20 +197,20 @@ export default function App() {
               records.map((rec, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#090909] border border-[#171717] hover:border-[#2a2a2a] transition-all"
+                  className="p-6 sm:p-7 rounded-2xl bg-[#0b0b0b] border border-[#1c1c1c] hover:border-[#2d2d2d] transition-all space-y-3 shadow-lg"
                 >
                   {/* Top right source tag */}
-                  <div className="flex justify-end pb-2 mb-2 border-b border-[#141414]">
-                    <span className="text-[11px] font-bold text-zinc-400 tracking-wider uppercase font-mono">
+                  <div className="flex justify-end pb-3 border-b border-[#181818]">
+                    <span className="text-xs sm:text-sm font-extrabold text-zinc-300 tracking-wider uppercase font-mono">
                       {rec.source}
                     </span>
                   </div>
 
                   {/* Field key-values */}
-                  <div className="space-y-1 font-mono text-xs">
+                  <div className="space-y-2 font-mono">
                     {rec.fields.map((f, fIdx) => (
-                      <div key={fIdx} className="flex items-baseline">
-                        <span className="w-28 sm:w-36 text-zinc-400 lowercase shrink-0 select-none">
+                      <div key={fIdx} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-0.5">
+                        <span className="w-36 sm:w-48 text-xs sm:text-sm text-zinc-400 lowercase shrink-0 font-medium select-none">
                           {f.key}
                         </span>
                         {f.isLink ? (
@@ -215,13 +218,13 @@ export default function App() {
                             href={f.val}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-white hover:underline break-all inline-flex items-center gap-1"
+                            className="text-white hover:underline text-xs sm:text-base break-all inline-flex items-center gap-1.5"
                           >
                             <span>{f.val}</span>
-                            <ExternalLink className="w-3 h-3 text-zinc-500" />
+                            <ExternalLink className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                           </a>
                         ) : (
-                          <span className="text-white select-all break-all">
+                          <span className="text-white text-xs sm:text-base select-all break-all leading-relaxed">
                             {f.val}
                           </span>
                         )}
@@ -231,7 +234,7 @@ export default function App() {
                 </div>
               ))
             ) : (
-              <div className="text-zinc-600 text-xs py-8 text-center font-mono">
+              <div className="text-zinc-500 text-sm py-12 text-center font-mono tracking-wide">
                 [0 results found for this query]
               </div>
             )}
@@ -241,27 +244,27 @@ export default function App() {
 
       {/* POPUP MODAL */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-xl bg-[#0c0c0c] border border-[#222222] p-5 shadow-2xl text-xs space-y-3 font-mono">
-            <div className="flex items-center justify-between pb-2 border-b border-[#1f1f1f]">
-              <span className="text-white font-bold uppercase">{activeModal}</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div className="w-full max-w-md rounded-2xl bg-[#0e0e0e] border border-[#262626] p-6 shadow-2xl space-y-4 font-mono text-sm">
+            <div className="flex items-center justify-between pb-3 border-b border-[#222222]">
+              <span className="text-white font-bold uppercase tracking-wider">{activeModal}</span>
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="text-zinc-500 hover:text-white"
+                className="text-zinc-500 hover:text-white transition-colors"
               >
                 [close]
               </button>
             </div>
 
             {activeModal === 'telegram' && (
-              <div className="space-y-2 text-zinc-300 font-mono">
-                <p className="text-zinc-500">telegram channel:</p>
+              <div className="space-y-3 text-zinc-300">
+                <p className="text-zinc-400">Telegram Channel & Updates:</p>
                 <a
                   href="https://t.me/breachlovee"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-white hover:underline block select-all"
+                  className="text-white hover:underline block text-base font-semibold select-all"
                 >
                   t.me/breachlovee
                 </a>
@@ -269,18 +272,18 @@ export default function App() {
             )}
 
             {activeModal === 'contact' && (
-              <div className="space-y-3 text-zinc-300 font-mono">
+              <div className="space-y-4 text-zinc-300">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-zinc-500">discord:</span>
-                  <span className="text-white select-all">fp.m</span>
+                  <span className="text-zinc-400">Discord:</span>
+                  <span className="text-white font-bold select-all">fp.m</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-zinc-500">server:</span>
+                  <span className="text-zinc-400">Discord Server:</span>
                   <a
                     href="https://discord.gg/W79YxXuPV"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-white hover:underline select-all"
+                    className="text-white hover:underline font-semibold select-all"
                   >
                     discord.gg/W79YxXuPV
                   </a>

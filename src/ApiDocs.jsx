@@ -298,25 +298,25 @@ console.log('Results:', data.records);`;
   return (
     <div className="min-h-screen bg-black text-white font-mono flex flex-col items-center justify-start p-4 sm:p-8 select-none">
       {/* Brand Header */}
-      <div className="w-full max-w-5xl flex items-center justify-between pb-4 mb-8 border-b border-[#141414]">
+      <div className="w-full max-w-5xl flex items-center justify-between pb-5 mb-8 border-b border-[#181818]">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-xs font-bold"
+            className="flex items-center gap-2.5 text-zinc-300 hover:text-white transition-colors text-base font-extrabold"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>breach.love</span>
+            <ArrowLeft className="w-4 h-4 text-emerald-400" />
+            <span>BREACH.LOVE</span>
           </button>
-          <span className="text-zinc-600">/</span>
-          <span className="text-white text-xs font-bold tracking-wider">api</span>
+          <span className="text-zinc-600 font-bold">/</span>
+          <span className="text-white text-base font-bold tracking-wider">API</span>
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-zinc-400">
+        <div className="flex items-center gap-6 text-sm text-zinc-300">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#1f1f1f] hover:text-white transition-colors"
+            className="px-4 py-1.5 rounded-full bg-[#0c0c0c] border border-[#222222] hover:text-white hover:border-zinc-500 transition-colors"
           >
             Search
           </button>
@@ -334,69 +334,69 @@ console.log('Results:', data.records);`;
             rel="noreferrer"
             className="hover:text-white transition-colors"
           >
-            Discord Server
+            Discord
           </a>
           <span className="text-zinc-600">·</span>
-          <span>fp.m</span>
+          <span className="text-zinc-400">fp.m</span>
         </div>
       </div>
 
       <div className="w-full max-w-5xl space-y-8">
         {/* Hero Section */}
-        <div className="space-y-3 pb-6 border-b border-[#141414]">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-950/40 border border-emerald-900/60 text-[11px] text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div className="space-y-4 pb-6 border-b border-[#181818]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-900/60 text-xs text-emerald-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]"></span>
             <span>API v1.0.0 · PUBLIC STATUS: ONLINE</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-wide text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-wide text-white">
             Breach.love OSINT Engine API
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-3xl">
             Programmatic REST interface to our threat intelligence pipeline. Query infostealer telemetry, confirmed database breaches, Discord identity snowflakes, HLR telecom subscriber data, Mojang UUIDs, and live platform identities through a single unified endpoint.
           </p>
         </div>
 
         {/* Quick Spec Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-xl bg-[#090909] border border-[#171717] space-y-1">
-            <span className="text-[11px] text-zinc-500 uppercase tracking-wider block">Endpoint</span>
-            <span className="text-xs font-bold text-white block">POST /api/osint/execute</span>
-            <span className="text-[11px] text-zinc-400">JSON payload required</span>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="p-5 rounded-2xl bg-[#0b0b0b] border border-[#1c1c1c] space-y-1.5 shadow-md">
+            <span className="text-xs text-zinc-500 uppercase tracking-wider block font-bold">Endpoint</span>
+            <span className="text-sm font-bold text-white block">POST /api/osint/execute</span>
+            <span className="text-xs text-zinc-400">JSON payload required</span>
           </div>
-          <div className="p-4 rounded-xl bg-[#090909] border border-[#171717] space-y-1">
-            <span className="text-[11px] text-zinc-500 uppercase tracking-wider block">Rate Limits</span>
-            <span className="text-xs font-bold text-emerald-400 block">60 req / min</span>
-            <span className="text-[11px] text-zinc-400">No authentication required</span>
+          <div className="p-5 rounded-2xl bg-[#0b0b0b] border border-[#1c1c1c] space-y-1.5 shadow-md">
+            <span className="text-xs text-zinc-500 uppercase tracking-wider block font-bold">Rate Limits</span>
+            <span className="text-sm font-bold text-emerald-400 block">60 req / min</span>
+            <span className="text-xs text-zinc-400">No authentication required</span>
           </div>
-          <div className="p-4 rounded-xl bg-[#090909] border border-[#171717] space-y-1">
-            <span className="text-[11px] text-zinc-500 uppercase tracking-wider block">Selectors</span>
-            <span className="text-xs font-bold text-white block">10 Distinct Types</span>
-            <span className="text-[11px] text-zinc-400">Strict routing & 0 false positives</span>
+          <div className="p-5 rounded-2xl bg-[#0b0b0b] border border-[#1c1c1c] space-y-1.5 shadow-md">
+            <span className="text-xs text-zinc-500 uppercase tracking-wider block font-bold">Selectors</span>
+            <span className="text-sm font-bold text-white block">10 Distinct Types</span>
+            <span className="text-xs text-zinc-400">Strict routing & 0 false positives</span>
           </div>
         </div>
 
         {/* Type Selector Tabs */}
-        <div className="space-y-3">
-          <span className="text-xs text-zinc-400 font-bold tracking-wide">
+        <div className="space-y-4">
+          <span className="text-xs sm:text-sm text-zinc-300 font-bold tracking-wide">
             SELECT FILTER TYPE:
           </span>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none">
             {endpoints.map((ep) => (
               <button
                 key={ep.type}
                 type="button"
                 onClick={() => setSelectedEndpoint(ep.type)}
-                className={`py-2 px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+                className={`py-3 px-5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
                   selectedEndpoint === ep.type
-                    ? 'bg-[#1f1f1f] text-white border-zinc-400'
-                    : 'bg-[#0a0a0a] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
+                    ? 'bg-[#222222] text-white border-zinc-400 shadow-[0_0_12px_rgba(255,255,255,0.08)] scale-[1.02]'
+                    : 'bg-[#0b0b0b] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
                 }`}
               >
                 {ep.type}
               </button>
             ))}
           </div>
-          <p className="text-xs text-zinc-400 italic">
+          <p className="text-sm text-zinc-400 italic">
             {currentEndpoint.desc}
           </p>
         </div>
