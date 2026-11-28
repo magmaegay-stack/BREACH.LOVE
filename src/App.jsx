@@ -15,6 +15,7 @@ export default function App() {
   const [activeModal, setActiveModal] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
   const [activeCrypto, setActiveCrypto] = useState('LTC');
+  const [selectedPackage, setSelectedPackage] = useState('PRO PACK');
 
   // Daily 20 Free Credits tracker
   const getTodayKey = () => new Date().toISOString().slice(0, 10);
@@ -68,6 +69,14 @@ export default function App() {
     'Email', 'Username', 'Name', 'Password', 'Phone',
     'Domain', 'IP Address', 'Minecraft UUID', 'Steam ID', 'Discord ID'
   ];
+
+  const packages = [
+    { id: 'STARTER', name: 'STARTER', price: '5€ / $5', desc: '250 Searches', note: 'No expiration' },
+    { id: 'PRO PACK', name: 'PRO PACK', price: '15€ / $15', desc: '1,000 Searches', note: 'Priority queue' },
+    { id: 'LIFETIME', name: 'LIFETIME', price: '30€ / $30', desc: 'Unlimited Searches', note: 'Full stealer dumps' }
+  ];
+
+  const currentPkg = packages.find(p => p.id === selectedPackage) || packages[1];
 
   const cryptoAddresses = {
     LTC: 'LcswGg9shscqaoepn9HcH8zjEHkFqruxiH',
@@ -356,26 +365,29 @@ export default function App() {
                   SELECT PACKAGE
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] space-y-1.5 hover:border-zinc-500 transition-all cursor-pointer">
-                    <span className="text-xs text-zinc-400 font-bold block">STARTER</span>
-                    <div className="text-base font-bold text-white">5€ / $5</div>
-                    <span className="text-zinc-400 text-xs block">250 Searches</span>
-                    <span className="text-[10px] text-zinc-600 block">No expiration</span>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#141414] border border-zinc-400 space-y-1.5 shadow-md cursor-pointer">
-                    <span className="text-xs text-white font-bold block">PRO PACK</span>
-                    <div className="text-base font-bold text-white">15€ / $15</div>
-                    <span className="text-zinc-300 text-xs block">1,000 Searches</span>
-                    <span className="text-[10px] text-zinc-500 block">Priority queue</span>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] space-y-1.5 hover:border-zinc-500 transition-all cursor-pointer">
-                    <span className="text-xs text-zinc-300 font-bold block">LIFETIME</span>
-                    <div className="text-base font-bold text-white">30€ / $30</div>
-                    <span className="text-zinc-400 text-xs block">Unlimited Searches</span>
-                    <span className="text-[10px] text-zinc-500 block">Full stealer dumps</span>
-                  </div>
+                  {packages.map((pkg) => {
+                    const isSelected = selectedPackage === pkg.id;
+                    return (
+                      <div
+                        key={pkg.id}
+                        onClick={() => setSelectedPackage(pkg.id)}
+                        className={`p-4 rounded-xl space-y-1.5 transition-all cursor-pointer border ${
+                          isSelected
+                            ? 'bg-[#151515] border-zinc-200 text-white shadow-md scale-[1.02]'
+                            : 'bg-[#090909] border-[#181818] hover:border-zinc-500 text-zinc-400'
+                        }`}
+                      >
+                        <span className={`text-xs font-bold block ${isSelected ? 'text-white' : 'text-zinc-400'}`}>
+                          {pkg.name}
+                        </span>
+                        <div className="text-base font-bold text-white">{pkg.price}</div>
+                        <span className={`text-xs block ${isSelected ? 'text-zinc-200' : 'text-zinc-400'}`}>
+                          {pkg.desc}
+                        </span>
+                        <span className="text-[10px] text-zinc-600 block">{pkg.note}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -436,7 +448,7 @@ export default function App() {
                     rel="noreferrer"
                     className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors"
                   >
-                    Pay via Discord
+                    Pay {currentPkg.price} via Discord
                   </a>
                 </div>
               </div>
