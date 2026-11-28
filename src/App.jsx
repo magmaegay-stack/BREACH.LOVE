@@ -107,9 +107,10 @@ export default function App() {
 
       <div className="w-full max-w-5xl flex flex-col items-center">
         {/* ROW 1: THE 10 SEARCH BUTTONS SPREAD CLEANLY ACROSS FULL WIDTH */}
-        <div className="w-full grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-1.5 sm:gap-2 mb-6">
+        <div className="w-full flex items-center justify-between gap-1.5 sm:gap-2 mb-6 overflow-x-auto scrollbar-none">
           {searchTypes.map((type) => {
             const isSelected = selectedType === type;
+            const flexGrow = type === 'Minecraft UUID' ? 1.45 : type.length > 7 ? 1.1 : 0.85;
             return (
               <button
                 key={type}
@@ -118,7 +119,10 @@ export default function App() {
                   setSelectedType(type);
                   setRecords(null);
                 }}
-                className={`py-3 px-1 sm:px-2 rounded-xl text-[11px] lg:text-xs font-semibold text-center whitespace-nowrap transition-all border ${
+                style={{ flex: `${flexGrow} 1 0%` }}
+                className={`py-3 px-2 sm:px-3 rounded-xl font-semibold text-center whitespace-nowrap transition-all border ${
+                  type === 'Minecraft UUID' ? 'text-[10px] sm:text-[11px] lg:text-[11.5px] tracking-tight' : 'text-xs lg:text-[12px]'
+                } ${
                   isSelected
                     ? 'bg-[#222222] text-white border-zinc-400 shadow-[0_0_12px_rgba(255,255,255,0.08)] scale-[1.02]'
                     : 'bg-[#0b0b0b] text-zinc-400 border-[#1a1a1a] hover:border-zinc-700 hover:text-white'
