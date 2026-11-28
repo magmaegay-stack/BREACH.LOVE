@@ -320,6 +320,13 @@ console.log('Results:', data.records);`;
           >
             Search
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('/')}
+            className="hover:text-white transition-colors"
+          >
+            Prices
+          </button>
           <a
             href="https://t.me/breachlovee"
             target="_blank"
