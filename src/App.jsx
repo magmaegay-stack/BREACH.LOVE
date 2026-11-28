@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, RefreshCw, Copy, Check, CreditCard, Coins, ShieldCheck } from 'lucide-react';
+import { ExternalLink, RefreshCw } from 'lucide-react';
 import ApiDocs from './ApiDocs';
 
 export default function App() {
@@ -70,10 +70,9 @@ export default function App() {
   ];
 
   const cryptoAddresses = {
-    LTC: 'LdK1u5tPqWjK7e3K6y5jS3yF8wE4z9Q8mX',
-    SOL: '7v7FpMG1g5sF9wS2k8yE4tPqWjK7e3K6y5jS3yF8wE4z',
-    USDT: 'TRX7v7FpMG1g5sF9wS2k8yE4tPqWjK7e3K6y',
-    BTC: 'bc1qpq8mxtp9wsk6y5js3yf8we4z9qk7e3k6y5js3y'
+    LTC: 'LcswGg9shscqaoepn9HcH8zjEHkFqruxiH',
+    BTC: 'bc1qt8hdsqp3jjm7e47lgawf3hlfazsunhle4k2wh9',
+    SOL: 'CGU1VhwhRdsjFuBzpXFv4DiuQ8xcSZ3KRPkxURqNXV26'
   };
 
   const handleSearch = async (e) => {
@@ -326,14 +325,11 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           {/* PRICES MODAL */}
           {activeModal === 'prices' && (
-            <div className="w-full max-w-lg rounded-2xl bg-[#0e0e0e] border border-[#262626] p-6 sm:p-8 shadow-2xl space-y-6 font-mono text-xs sm:text-sm max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-[#222222]">
-                <div className="flex items-center gap-2">
-                  <Coins className="w-4 h-4 text-amber-400" />
-                  <span className="text-white font-bold uppercase tracking-wider text-base">
-                    Pricing & Refill Credits
-                  </span>
-                </div>
+            <div className="w-full max-w-lg rounded-2xl bg-[#0b0b0b] border border-[#222222] p-6 sm:p-8 shadow-2xl space-y-6 font-mono text-xs sm:text-sm max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-[#1c1c1c]">
+                <span className="text-white font-bold uppercase tracking-wider text-base">
+                  PRICING & REFILL CREDITS
+                </span>
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
@@ -344,69 +340,65 @@ export default function App() {
               </div>
 
               {/* Status Banner */}
-              <div className="p-3 rounded-xl bg-[#141414] border border-[#222222] flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#0e0e0e] border border-[#1a1a1a] flex items-center justify-between">
                 <div>
-                  <span className="text-zinc-400 block text-xs">Current Plan:</span>
+                  <span className="text-zinc-500 block text-xs">Current Plan:</span>
                   <span className="text-white font-bold">Free Daily (20 Credits / Day)</span>
                 </div>
-                <span className="text-emerald-400 font-bold px-2.5 py-1 rounded-full bg-emerald-950/40 border border-emerald-900/60 text-xs">
-                  Active ({credits}/20 Left)
+                <span className="text-zinc-300 font-bold px-3 py-1 rounded bg-[#161616] border border-[#262626] text-xs">
+                  {credits}/20 Left
                 </span>
               </div>
 
               {/* Plans Grid */}
               <div className="space-y-3">
-                <span className="text-xs text-zinc-500 uppercase tracking-wider font-bold block">
-                  Select Package
+                <span className="text-xs text-zinc-500 uppercase tracking-wider font-medium block">
+                  SELECT PACKAGE
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl bg-[#090909] border border-[#1f1f1f] space-y-2 hover:border-zinc-500 transition-all cursor-pointer">
+                  <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] space-y-1.5 hover:border-zinc-500 transition-all cursor-pointer">
                     <span className="text-xs text-zinc-400 font-bold block">STARTER</span>
-                    <div className="text-lg font-black text-white">5€ / $5</div>
-                    <span className="text-zinc-400 text-[11px] block">250 Search Credits</span>
-                    <span className="text-[10px] text-zinc-500 block">No expiration</span>
+                    <div className="text-base font-bold text-white">5€ / $5</div>
+                    <span className="text-zinc-400 text-xs block">250 Searches</span>
+                    <span className="text-[10px] text-zinc-600 block">No expiration</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#141414] border border-zinc-500 space-y-2 relative shadow-lg cursor-pointer">
-                    <span className="absolute -top-2.5 right-3 text-[9px] px-2 py-0.5 rounded-full bg-white text-black font-extrabold uppercase">
-                      Popular
-                    </span>
-                    <span className="text-xs text-zinc-300 font-bold block">PRO PACK</span>
-                    <div className="text-lg font-black text-white">15€ / $15</div>
-                    <span className="text-zinc-300 text-[11px] block">1,000 Search Credits</span>
-                    <span className="text-[10px] text-zinc-500 block">High priority queue</span>
+                  <div className="p-4 rounded-xl bg-[#141414] border border-zinc-400 space-y-1.5 shadow-md cursor-pointer">
+                    <span className="text-xs text-white font-bold block">PRO PACK</span>
+                    <div className="text-base font-bold text-white">15€ / $15</div>
+                    <span className="text-zinc-300 text-xs block">1,000 Searches</span>
+                    <span className="text-[10px] text-zinc-500 block">Priority queue</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#090909] border border-[#1f1f1f] space-y-2 hover:border-zinc-500 transition-all cursor-pointer">
-                    <span className="text-xs text-amber-400 font-bold block">LIFETIME</span>
-                    <div className="text-lg font-black text-white">30€ / $30</div>
-                    <span className="text-zinc-400 text-[11px] block">Unlimited Searches</span>
-                    <span className="text-[10px] text-emerald-400 block">Full stealer dumps</span>
+                  <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] space-y-1.5 hover:border-zinc-500 transition-all cursor-pointer">
+                    <span className="text-xs text-zinc-300 font-bold block">LIFETIME</span>
+                    <div className="text-base font-bold text-white">30€ / $30</div>
+                    <span className="text-zinc-400 text-xs block">Unlimited Searches</span>
+                    <span className="text-[10px] text-zinc-500 block">Full stealer dumps</span>
                   </div>
                 </div>
               </div>
 
               {/* Payment Methods */}
-              <div className="space-y-4 pt-2 border-t border-[#1f1f1f]">
-                <span className="text-xs text-zinc-500 uppercase tracking-wider font-bold block">
-                  Payment Methods
+              <div className="space-y-4 pt-2 border-t border-[#181818]">
+                <span className="text-xs text-zinc-500 uppercase tracking-wider font-medium block">
+                  PAYMENT METHODS
                 </span>
 
                 {/* Crypto Tabs */}
-                <div className="p-4 rounded-xl bg-[#090909] border border-[#1f1f1f] space-y-3">
+                <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-zinc-300 font-bold flex items-center gap-1.5">
-                      <Coins className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Pay with Crypto</span>
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {['LTC', 'SOL', 'USDT', 'BTC'].map((coin) => (
+                    <span className="text-xs text-zinc-300 font-bold">Pay with Crypto:</span>
+                    <div className="flex items-center gap-1.5">
+                      {['LTC', 'BTC', 'SOL'].map((coin) => (
                         <button
                           key={coin}
                           type="button"
                           onClick={() => setActiveCrypto(coin)}
-                          className={`px-2 py-1 rounded text-[10px] font-bold transition-colors ${
-                            activeCrypto === coin ? 'bg-white text-black' : 'bg-[#141414] text-zinc-400 hover:text-white'
+                          className={`px-3 py-1 rounded text-xs font-bold transition-all border ${
+                            activeCrypto === coin
+                              ? 'bg-white text-black border-white'
+                              : 'bg-[#121212] text-zinc-400 border-[#222222] hover:text-white'
                           }`}
                         >
                           {coin}
@@ -415,47 +407,34 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-black border border-[#181818] space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <div className="p-3 rounded-lg bg-black border border-[#161616] space-y-1.5">
+                    <div className="flex items-center justify-between text-xs text-zinc-500">
                       <span>{activeCrypto} Address:</span>
                       <button
                         type="button"
                         onClick={() => copyToClipboard(cryptoAddresses[activeCrypto], 'crypto')}
-                        className="text-zinc-400 hover:text-white inline-flex items-center gap-1"
+                        className="text-zinc-400 hover:text-white transition-colors"
                       >
-                        {copiedKey === 'crypto' ? (
-                          <>
-                            <Check className="w-3 h-3 text-emerald-400" />
-                            <span className="text-emerald-400">Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3" />
-                            <span>Copy</span>
-                          </>
-                        )}
+                        {copiedKey === 'crypto' ? '[copied]' : '[copy]'}
                       </button>
                     </div>
-                    <code className="text-white text-xs select-all break-all block">
+                    <code className="text-white text-xs select-all break-all block font-mono">
                       {cryptoAddresses[activeCrypto]}
                     </code>
                   </div>
                 </div>
 
                 {/* PayPal */}
-                <div className="p-4 rounded-xl bg-[#090909] border border-[#1f1f1f] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-blue-400" />
-                    <div>
-                      <span className="text-xs text-white font-bold block">Pay with PayPal</span>
-                      <span className="text-[11px] text-zinc-500 block">Friends & Family or Invoice</span>
-                    </div>
+                <div className="p-4 rounded-xl bg-[#090909] border border-[#181818] flex items-center justify-between">
+                  <div>
+                    <span className="text-xs text-white font-bold block">Pay with PayPal</span>
+                    <span className="text-xs text-zinc-500 block">Friends & Family or Invoice</span>
                   </div>
                   <a
                     href="https://discord.gg/W79YxXuPV"
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors"
+                    className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-colors"
                   >
                     Pay via Discord
                   </a>
@@ -463,9 +442,9 @@ export default function App() {
               </div>
 
               {/* Activation Support */}
-              <div className="p-3 rounded-xl bg-[#121212] border border-[#222222] text-xs text-zinc-400 flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1a1a1a] text-xs text-zinc-400 flex items-center justify-between">
                 <span>Instant activation after payment:</span>
-                <span className="text-white font-bold">Discord: fp.m</span>
+                <span className="text-white font-bold">discord : fp.m</span>
               </div>
             </div>
           )}
